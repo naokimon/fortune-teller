@@ -41,10 +41,9 @@ function typeText(el, text, speed = 50, begin = false) {
 const text = document.getElementById("text");
 
 async function getCity() {
-    const res = await fetch("https://ip-api.com/json/");
+    const res = await fetch("https://ipapi.co/json/");
     const data = await res.json();
     return data.city;
-
 }
 
 (async () => {
