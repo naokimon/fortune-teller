@@ -15,10 +15,13 @@ body {
     gap: 5vh;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
+    min-height: 100dvh;
     width: 100vw;
     background-image: url(../img/valley.webp);
     background-size: cover;
+    background-position: center;
+    padding: 20px;
 }
 
 .stardew-box {
@@ -39,14 +42,14 @@ body {
     display: flex;
     align-items: center;
     font-family: "SVBold", sans-serif;
-    font-size: 24px;
+    font-size: clamp(18px, 4vw, 24px);
     padding: 20px;
     color: #56160c;
     min-height: 10vh;
-    max-width: 40vw;
-    min-width: 30vw;
+    width: min(40vw, 90vw);
+    min-width: min(30vw, 80vw);
     cursor: pointer;
-    line-height: 32px;
+    line-height: 1.4;
 }
 
 #btn {
@@ -54,7 +57,7 @@ body {
     justify-content: center;
     align-items: center;
     font-family: "SVBold", sans-serif;
-    font-size: 24px;
+    font-size: clamp(18px, 4vw, 24px);
     color: #56160c;
     padding: 15px;
 }
@@ -66,12 +69,30 @@ body {
 }
 
 @keyframes fadeIn {
-    from { opacity: 0 }
-    to { opactiy: 100};
+    from { opacity: 0; }
+    to { opacity: 1; }
 }
 
 .fortune {
     animation: fadeIn 2.5s ease-out;
-    width: 186px;
-    height: 130px;
+    width: clamp(100px, 25vw, 186px);
+    height: clamp(70px, 17vw, 130px);
+}
+
+@media (max-width: 480px) {
+    body {
+        gap: 3vh;
+    }
+
+    .text-box {
+        width: 90vw;
+        min-width: unset;
+        font-size: 18px;
+        padding: 15px;
+    }
+
+    #btn {
+        font-size: 18px;
+        padding: 10px;
+    }
 }
